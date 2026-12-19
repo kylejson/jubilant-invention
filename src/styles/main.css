@@ -233,6 +233,10 @@ img {
   margin: 0;
 }
 
+.savoir-faire {
+  padding-block-start: var(--space-md);
+}
+
 .closing__label {
   text-align: center;
   padding-inline: var(--space-sm);
@@ -293,6 +297,11 @@ img {
     max-width: 26rem;
     margin-inline-start: auto;
     padding-inline: var(--space-lg);
+  }
+
+  .pendant {
+    max-width: 34rem;
+    margin-inline: auto;
   }
 
   .timeline {
@@ -545,13 +554,21 @@ img {
 
   .closing__cascade {
     flex: none;
-    width: 100vw;
+    width: 50vw;
     max-width: none;
     margin: 0;
     padding: 0;
     font-size: max(1.125rem, min(1.55vw, 3.2vh));
     line-height: 3.5vh;
     white-space: nowrap;
+  }
+
+  /* Each line blurs away towards the top left */
+  .cascade-word {
+    display: inline-block;
+    opacity: calc(1 - var(--leave));
+    filter: blur(calc(var(--leave) * 10px));
+    transform: translate(calc(var(--leave) * -2em), calc(var(--leave) * -1.5em));
   }
 
   .cascade-word::before {
@@ -565,6 +582,33 @@ img {
 
   .wide-only {
     display: inline;
+  }
+
+  .pendant {
+    flex: none;
+    width: 100vw;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+  }
+
+  .pendant img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+    clip-path: inset(
+      calc((1 - var(--reveal)) * 13%) calc((1 - var(--reveal)) * 32%)
+    );
+  }
+
+  .savoir-faire {
+    flex: none;
+    box-sizing: content-box;
+    width: max(28rem, 31vw);
+    max-width: none;
+    margin: 0;
+    padding: 22vh 10vw 0 29vw;
+    font-size: max(var(--font-size-body), min(1.25vw, 2.2vh));
   }
 }
 
