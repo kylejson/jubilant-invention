@@ -195,3 +195,64 @@ img {
   text-decoration: none;
   letter-spacing: var(--letter-spacing-tight);
 }
+
+/* Tablet / desktop: the mobile stack gives way to the wider Figma proportions */
+@media (min-width: 48rem) {
+  .section--hero {
+    position: relative;
+  }
+
+  .section--hero .section__content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    max-width: 26rem;
+    margin-inline-start: auto;
+    padding-inline: var(--space-lg);
+    text-align: right;
+  }
+
+  .motif-wrap {
+    display: flow-root;
+    padding-inline: var(--space-lg);
+  }
+
+  .motif-wrap__icon {
+    float: left;
+    shape-outside: circle(50%);
+    width: 11rem;
+    margin: 0 var(--space-lg) var(--space-sm) 0;
+  }
+
+  .motif-wrap__text {
+    max-width: none;
+    text-align: left;
+  }
+
+  .gallery-pair {
+    max-width: 34rem;
+    gap: var(--space-sm);
+    margin-inline: auto;
+  }
+
+  .gallery-pair img {
+    min-width: 0;
+  }
+
+  .timeline {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding-inline: var(--space-lg);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--space-md);
+  }
+
+  .timeline__item img {
+    width: 100%;
+    min-width: 0;
+  }
+}
