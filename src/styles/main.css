@@ -92,79 +92,64 @@ img {
   text-align: center;
 }
 
-.motif-wrap {
-  --motif-icon-size: 4.5rem;
-  --motif-icon-top: 2.6rem;
+/* Everything is in em so the hand-set line breaks scale as one shape */
+.motif {
   position: relative;
-  width: 19rem;
-  max-width: 100%;
+  width: fit-content;
   margin-inline: auto;
-  padding-inline: var(--space-md);
-  padding-block: var(--space-md);
+  font-size: clamp(0.8rem, 4vw, 1.5rem);
+  line-height: 1.15;
 }
 
-.motif-wrap--desktop {
-  display: none;
-}
-
-.motif-wrap__icon {
+.motif__icon {
   position: absolute;
-  top: var(--motif-icon-top);
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
-  width: var(--motif-icon-size);
+  transform: translate(-50%, -50%);
+  width: 5.3em;
 }
 
-.motif-wrap__text {
+.motif__text {
   margin: 0;
   font-style: italic;
   text-align: center;
+  white-space: nowrap;
 }
 
-.motif-wrap__split-line {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-style: italic;
+.motif__line {
+  display: block;
 }
 
-.motif-wrap__split-side {
-  flex: 1 1 0;
+.motif__line--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--gap);
 }
 
-.motif-wrap__split-side--left {
+.motif__line--split > :first-child {
   text-align: right;
 }
 
-.motif-wrap__split-side--right {
+.motif__line--split > :last-child {
   text-align: left;
 }
 
-.motif-wrap__gap {
-  flex: 0 0 var(--motif-icon-size);
-  width: var(--motif-icon-size);
-}
-
 .section__figure {
+  position: relative;
   margin: 0;
 }
 
+.section__figure img {
+  width: 100%;
+}
+
 .section__figure figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  line-height: var(--line-height-deck);
   text-align: center;
   font-style: italic;
   padding: var(--space-sm);
-}
-
-.prose__lead {
-  padding-inline: var(--space-sm);
-  padding-block-end: var(--space-sm);
-  max-width: 34rem;
-  margin-inline: auto;
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-medium);
-  font-style: italic;
-  font-size: var(--font-size-deck);
-  line-height: var(--line-height-deck);
 }
 
 .prose {
@@ -205,16 +190,15 @@ img {
   padding-block: var(--space-md);
 }
 
-.timeline__frame {
-  background-color: var(--color-bg-card);
-  padding: var(--space-md);
-  margin-block: var(--space-sm);
-}
-
 .timeline__item img {
   width: 60%;
   margin-inline: auto;
-  display: block;
+  margin-block-start: var(--space-sm);
+  background: var(--color-bg-card);
+}
+
+.timeline__item:first-child img {
+  width: 91%;
 }
 
 .timeline__name {
@@ -256,24 +240,19 @@ img {
 }
 
 .closing__cascade {
-  display: block;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding-block: var(--space-lg);
   font-family: var(--font-display);
   font-style: italic;
   font-size: var(--font-size-deck);
-  line-height: 1.6;
-  padding: var(--space-lg) var(--space-sm);
-  max-width: 26rem;
-  margin-inline: auto;
-  text-align: left;
+  line-height: 1.3;
 }
 
 .cascade-line {
   display: block;
-  margin-inline-start: calc(var(--indent, 0) * 0.9rem);
-}
-
-.cascade-line--gap {
-  margin-block-start: var(--space-md);
+  margin-inline-start: var(--indent);
+  margin-block-start: var(--drop);
 }
 
 .branded-footer {
@@ -298,24 +277,8 @@ img {
     padding-inline: var(--space-lg);
   }
 
-  /* Single-column desktop treatment, matching the confirmed desktop copy and
-     icon-centered-in-paragraph layout. The full two-column layout (product
-     photo + text) is a separate layout task, still to be built. */
-  .motif-wrap--mobile {
-    display: none;
-  }
-
-  .motif-wrap--desktop {
-    display: block;
-    --motif-icon-size: 9.1rem;
-    --motif-icon-top: 5.8rem;
-    width: 46rem;
-    max-width: 100%;
-  }
-
-  .motif-wrap__text {
-    max-width: 40rem;
-    margin-inline: auto;
+  .section__figure figcaption {
+    position: static;
   }
 
   .timeline {
@@ -327,8 +290,18 @@ img {
     column-gap: var(--space-md);
   }
 
-  .timeline__item img {
+  .timeline__item img,
+  .timeline__item:first-child img {
     width: 100%;
-    min-width: 0;
+  }
+
+  .timeline__materials {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-block-start: var(--space-xs);
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
   }
 }
