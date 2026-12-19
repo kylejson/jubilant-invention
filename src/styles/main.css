@@ -347,14 +347,44 @@ img {
     object-fit: cover;
   }
 
-  .section--hero .deck {
-    position: absolute;
-    right: var(--space-lg);
-    bottom: var(--space-md);
-    width: 22rem;
+  /* Keeps the clear right-hand side in frame, where the text sits */
+  .hero__media .section__image {
+    object-position: right center;
+  }
+
+  .hero__headline {
+    display: block;
+    max-width: none;
     margin: 0;
     padding: 0;
-    text-align: right;
+    font-size: max(var(--font-size-hero), 2.9vw);
+  }
+
+  .hero__headline .word {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translateY(-50%);
+  }
+
+  .word:nth-child(1) { --x: 80%; --y: 28%; }
+  .word:nth-child(2) { --x: 84%; --y: 37%; }
+  .word:nth-child(3) { --x: 87%; --y: 50%; }
+  .word:nth-child(4) { --x: 87%; --y: 63%; }
+  .word:nth-child(5) { --x: 82%; --y: 75%; }
+
+  .section--hero .deck {
+    position: absolute;
+    left: 77%;
+    top: 53%;
+    width: 20%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    transform: translateY(-50%);
+    font-size: max(var(--font-size-body), 1.25vw);
+    font-style: normal;
+    text-align: center;
   }
 
   /* Figma crops the flat-lay tighter than the supplied photo */
@@ -371,4 +401,31 @@ img {
   .motif {
     font-size: clamp(1rem, 1.66vw, 2rem);
   }
+}
+
+/* Entrance on load. In CSS so it starts with the first paint, without waiting for JS */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .hero__media .section__image {
+    animation: hero-unmask 1.4s cubic-bezier(0.76, 0, 0.24, 1) 0.3s backwards;
+  }
+
+  .hero__headline .word {
+    animation: word-focus 0.9s ease-out calc(1.3s + var(--i) * 0.18s) backwards;
+  }
+
+  .word:nth-child(1) { --i: 0; }
+  .word:nth-child(2) { --i: 1; }
+  .word:nth-child(3) { --i: 2; }
+  .word:nth-child(4) { --i: 3; }
+  .word:nth-child(5) { --i: 4; }
+}
+
+@keyframes hero-unmask {
+  from { clip-path: inset(13% 34%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes word-focus {
+  from { opacity: 0; filter: blur(12px); }
+  to { opacity: 1; filter: blur(0); }
 }
