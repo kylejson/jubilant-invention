@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { initOpening } from './opening'
 
 const DESKTOP_MOTION = '(min-width: 64rem) and (prefers-reduced-motion: no-preference)'
 
@@ -10,6 +11,8 @@ export function initScroll() {
   gsap.matchMedia().add(DESKTOP_MOTION, () => {
     const root = document.documentElement
     root.classList.add('is-scrolly')
+
+    initOpening()
 
     return () => root.classList.remove('is-scrolly')
   })
