@@ -2,7 +2,7 @@ import gsap from 'gsap'
 
 // Scroll lengths in viewport widths, so the timeline keeps its proportions on resize
 const INTRO = 0.6
-const SLIDE = 1.5
+const SLIDE = 1.75 // motif (0.75) + flat-lay (1)
 
 export function initOpening() {
   const track = document.querySelector<HTMLElement>('#opening')!

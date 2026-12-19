@@ -331,7 +331,7 @@ img {
   .track .section--motif {
     display: grid;
     place-items: center;
-    width: 50vw;
+    width: 75vw;
   }
 
   .hero__media,
