@@ -42,24 +42,36 @@ img {
   padding-block: var(--space-section-gap);
 }
 
+.section--hero {
+  padding-block: 0;
+}
+
 .section__image {
   width: 100%;
 }
 
-.section__content {
-  padding-inline: var(--space-sm);
-  padding-block-start: var(--space-md);
-  text-align: center;
+.hero__media {
+  position: relative;
 }
 
 .hero__headline {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-inline: var(--space-md);
+  text-align: right;
   font-family: var(--font-display);
   font-weight: var(--font-weight-medium);
   font-style: italic;
   font-size: var(--font-size-hero);
   line-height: var(--line-height-hero);
   letter-spacing: var(--letter-spacing-hero);
-  margin: 0 0 var(--space-md);
+  color: var(--color-text-charcoal);
 }
 
 .hero__headline .word {
@@ -67,6 +79,8 @@ img {
 }
 
 .deck {
+  padding-block: var(--space-md);
+  padding-inline: var(--space-sm);
   font-family: var(--font-display);
   font-weight: var(--font-weight-medium);
   font-style: italic;
@@ -75,23 +89,60 @@ img {
   letter-spacing: var(--letter-spacing-tight);
   max-width: 28rem;
   margin-inline: auto;
-}
-
-.motif-wrap {
-  padding-inline: var(--space-sm);
   text-align: center;
 }
 
-.motif-wrap__icon {
-  width: 8rem;
+.motif-wrap {
+  --motif-icon-size: 4.5rem;
+  --motif-icon-top: 2.6rem;
+  position: relative;
+  width: 19rem;
+  max-width: 100%;
   margin-inline: auto;
-  margin-block-end: var(--space-md);
+  padding-inline: var(--space-md);
+  padding-block: var(--space-md);
+}
+
+.motif-wrap--desktop {
+  display: none;
+}
+
+.motif-wrap__icon {
+  position: absolute;
+  top: var(--motif-icon-top);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--motif-icon-size);
 }
 
 .motif-wrap__text {
+  margin: 0;
   font-style: italic;
-  max-width: 32rem;
-  margin-inline: auto;
+  text-align: center;
+}
+
+.motif-wrap__split-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+}
+
+.motif-wrap__split-side {
+  flex: 1 1 0;
+}
+
+.motif-wrap__split-side--left {
+  text-align: right;
+}
+
+.motif-wrap__split-side--right {
+  text-align: left;
+}
+
+.motif-wrap__gap {
+  flex: 0 0 var(--motif-icon-size);
+  width: var(--motif-icon-size);
 }
 
 .section__figure {
@@ -104,6 +155,18 @@ img {
   padding: var(--space-sm);
 }
 
+.prose__lead {
+  padding-inline: var(--space-sm);
+  padding-block-end: var(--space-sm);
+  max-width: 34rem;
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-medium);
+  font-style: italic;
+  font-size: var(--font-size-deck);
+  line-height: var(--line-height-deck);
+}
+
 .prose {
   padding-inline: var(--space-sm);
   max-width: 34rem;
@@ -114,22 +177,17 @@ img {
   margin-block-start: var(--space-md);
 }
 
-.gallery-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  margin-block: var(--space-md);
-}
-
 .section--timeline {
   text-align: center;
 }
 
-.section--timeline h2 {
-  font-family: var(--font-display);
+.eyebrow {
+  font-family: var(--font-body);
+  font-style: normal;
   font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-deck);
-  letter-spacing: var(--letter-spacing-tight);
+  font-size: var(--font-size-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   margin: 0 var(--space-sm) var(--space-sm);
 }
 
@@ -147,10 +205,16 @@ img {
   padding-block: var(--space-md);
 }
 
+.timeline__frame {
+  background-color: var(--color-bg-card);
+  padding: var(--space-md);
+  margin-block: var(--space-sm);
+}
+
 .timeline__item img {
   width: 60%;
   margin-inline: auto;
-  margin-block-end: var(--space-sm);
+  display: block;
 }
 
 .timeline__name {
@@ -165,21 +229,51 @@ img {
   color: var(--color-text-charcoal);
 }
 
+.timeline__materials {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .closing__label {
   text-align: center;
-  font-style: italic;
   padding-inline: var(--space-sm);
+  padding-block: var(--space-sm);
+}
+
+.closing__year {
+  font-style: normal;
+}
+
+.closing__caption {
+  font-style: italic;
 }
 
 .closing__cascade {
+  display: block;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: var(--font-size-motif);
-  line-height: var(--line-height-motif);
+  font-size: var(--font-size-deck);
+  line-height: 1.6;
   padding: var(--space-lg) var(--space-sm);
   max-width: 26rem;
   margin-inline: auto;
-  text-align: center;
+  text-align: left;
+}
+
+.cascade-line {
+  display: block;
+  margin-inline-start: calc(var(--indent, 0) * 0.9rem);
+}
+
+.cascade-line--gap {
+  margin-block-start: var(--space-md);
 }
 
 .branded-footer {
@@ -198,48 +292,30 @@ img {
 
 /* Tablet / desktop: the mobile stack gives way to the wider Figma proportions */
 @media (min-width: 48rem) {
-  .section--hero {
-    position: relative;
-  }
-
-  .section--hero .section__content {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;
+  .hero__headline {
     max-width: 26rem;
     margin-inline-start: auto;
     padding-inline: var(--space-lg);
-    text-align: right;
   }
 
-  .motif-wrap {
-    display: flow-root;
-    padding-inline: var(--space-lg);
+  /* Single-column desktop treatment, matching the confirmed desktop copy and
+     icon-centered-in-paragraph layout. The full two-column layout (product
+     photo + text) is a separate layout task, still to be built. */
+  .motif-wrap--mobile {
+    display: none;
   }
 
-  .motif-wrap__icon {
-    float: left;
-    shape-outside: circle(50%);
-    width: 11rem;
-    margin: 0 var(--space-lg) var(--space-sm) 0;
+  .motif-wrap--desktop {
+    display: block;
+    --motif-icon-size: 9.1rem;
+    --motif-icon-top: 5.8rem;
+    width: 46rem;
+    max-width: 100%;
   }
 
   .motif-wrap__text {
-    max-width: none;
-    text-align: left;
-  }
-
-  .gallery-pair {
-    max-width: 34rem;
-    gap: var(--space-sm);
+    max-width: 40rem;
     margin-inline: auto;
-  }
-
-  .gallery-pair img {
-    min-width: 0;
   }
 
   .timeline {

@@ -16,12 +16,12 @@
     <main id="app">
       <article>
         <section class="section section--hero" id="hero">
-          <img
-            class="section__image"
-            src="/assets/TBrand-VCA-Header-D.jpg"
-            alt="A gold Alhambra necklace strewn with pink enamel four-leaf clover motifs, coiled on a cream surface beside a matching pair of clover drop earrings."
-          />
-          <div class="section__content">
+          <div class="hero__media">
+            <img
+              class="section__image"
+              src="/assets/TBrand-VCA-Header-D.jpg"
+              alt="A gold Alhambra necklace strewn with pink enamel four-leaf clover motifs, coiled on a cream surface beside a matching pair of clover drop earrings."
+            />
             <h1 class="hero__headline">
               <span class="word">A</span>
               <span class="word">New</span>
@@ -29,29 +29,97 @@
               <span class="word">of</span>
               <span class="word">Luck</span>
             </h1>
-            <p class="deck">
-              With the addition of a distinctive, pink enamel, Van Cleef &amp; Arpels'
-              iconic Alhambra collection enters a vibrant new era.
-            </p>
           </div>
+          <p class="deck">
+            With the addition of a distinctive, pink enamel, Van Cleef &amp; Arpels'
+            iconic Alhambra collection enters a vibrant new era.
+          </p>
         </section>
 
         <section class="section section--motif" id="motif">
           <h2 class="sr-only">The Alhambra Motif</h2>
-          <div class="motif-wrap">
+          <div
+            class="motif-wrap motif-wrap--mobile"
+            role="text"
+            aria-label="The motif of Van Cleef &amp; Arpels' Alhambra collection, the clover-leaf, is a simple shape that universally evokes the vast and magical concept of luck. Since the first piece launched in 1968, an opera-length necklace featuring 20 four-leaf clovers, Alhambra has become a hallmark of the maison. Beloved for its elegance and wearability, this emblematic talisman has adorned generation upon generation of chic women."
+          >
             <img
               class="motif-wrap__icon"
               src="/assets/TBrand-VCA-Motif.png"
               alt="Close-up of a single pink enamel four-leaf clover motif in a gold beaded setting, its surface finely bubbled and translucent."
+              aria-hidden="true"
             />
-            <p class="motif-wrap__text">
-              The motif of Van Cleef &amp; Arpels' Alhambra collection, the clover-leaf,
-              is a simple shape that universally evokes the vast and magical concept of
+            <p class="motif-wrap__text" aria-hidden="true">The motif of Van Cleef &amp; Arpels'</p>
+            <div class="motif-wrap__split-line" aria-hidden="true">
+              <span class="motif-wrap__split-side motif-wrap__split-side--left">Alhambra</span>
+              <span class="motif-wrap__gap"></span>
+              <span class="motif-wrap__split-side motif-wrap__split-side--right">collection,</span>
+            </div>
+            <div class="motif-wrap__split-line" aria-hidden="true">
+              <span class="motif-wrap__split-side motif-wrap__split-side--left">the clover-</span>
+              <span class="motif-wrap__gap"></span>
+              <span class="motif-wrap__split-side motif-wrap__split-side--right">leaf, is a</span>
+            </div>
+            <div class="motif-wrap__split-line" aria-hidden="true">
+              <span class="motif-wrap__split-side motif-wrap__split-side--left">simple</span>
+              <span class="motif-wrap__gap"></span>
+              <span class="motif-wrap__split-side motif-wrap__split-side--right">shape that</span>
+            </div>
+            <p class="motif-wrap__text" aria-hidden="true">
+              universally evokes the vast and magical concept of
               luck. Since the first piece launched in 1968, an opera-length necklace
               featuring 20 four-leaf clovers, Alhambra has become a hallmark of the
               maison. Beloved for its elegance and wearability, this emblematic talisman
               has adorned generation upon generation of chic women.
             </p>
+          </div>
+
+          <div
+            class="motif-wrap motif-wrap--desktop"
+            role="text"
+            aria-label="The motif of Van Cleef &amp; Arpels' Alhambra collection, the clover-leaf, is a simple shape that universally evokes the vast and magical concept of luck. Since the first piece launched in 1968, an opera-length necklace featuring 20 four-leaf clovers, Alhambra has become a hallmark of the maison. Beloved for its elegance and wearability, this emblematic talisman has adorned generation upon generation of chic women."
+          >
+            <img
+              class="motif-wrap__icon"
+              src="/assets/TBrand-VCA-Motif.png"
+              alt="Close-up of a single pink enamel four-leaf clover motif in a gold beaded setting, its surface finely bubbled and translucent."
+              aria-hidden="true"
+            />
+            <p class="motif-wrap__text" aria-hidden="true">The motif of Van Cleef &amp; Arpels'</p>
+            <p class="motif-wrap__text" aria-hidden="true">Alhambra collection, the clover-leaf, is a simple shape</p>
+            <p class="motif-wrap__text" aria-hidden="true">that universally evokes the vast and magical concept</p>
+            <div class="motif-wrap__split-line" aria-hidden="true">
+              <span class="motif-wrap__split-side motif-wrap__split-side--left">of luck. Since</span>
+              <span class="motif-wrap__gap"></span>
+              <span class="motif-wrap__split-side motif-wrap__split-side--right">the first piece</span>
+            </div>
+            <div class="motif-wrap__split-line" aria-hidden="true">
+              <span class="motif-wrap__split-side motif-wrap__split-side--left">launched in 1968,</span>
+              <span class="motif-wrap__gap"></span>
+              <span class="motif-wrap__split-side motif-wrap__split-side--right">an opera-length</span>
+            </div>
+            <div class="motif-wrap__split-line" aria-hidden="true">
+              <span class="motif-wrap__split-side motif-wrap__split-side--left">necklace featuring</span>
+              <span class="motif-wrap__gap"></span>
+              <span class="motif-wrap__split-side motif-wrap__split-side--right">20 four-leaf</span>
+            </div>
+            <div class="motif-wrap__split-line" aria-hidden="true">
+              <span class="motif-wrap__split-side motif-wrap__split-side--left">clovers, Alhambra</span>
+              <span class="motif-wrap__gap"></span>
+              <span class="motif-wrap__split-side motif-wrap__split-side--right">has become</span>
+            </div>
+            <div class="motif-wrap__split-line" aria-hidden="true">
+              <span class="motif-wrap__split-side motif-wrap__split-side--left">a hallmark of</span>
+              <span class="motif-wrap__gap"></span>
+              <span class="motif-wrap__split-side motif-wrap__split-side--right">the maison.</span>
+            </div>
+            <div class="motif-wrap__split-line" aria-hidden="true">
+              <span class="motif-wrap__split-side motif-wrap__split-side--left">Beloved for its</span>
+              <span class="motif-wrap__gap"></span>
+              <span class="motif-wrap__split-side motif-wrap__split-side--right">elegance and</span>
+            </div>
+            <p class="motif-wrap__text" aria-hidden="true">wearability, this emblematic talisman has adorned</p>
+            <p class="motif-wrap__text" aria-hidden="true">generation upon generation of chic women.</p>
           </div>
         </section>
 
@@ -64,11 +132,14 @@
             />
             <figcaption>Alhambra Enamel novelties</figcaption>
           </figure>
+          <p class="prose__lead">
+            Since the first piece launched in 1968 — an opera-length necklace
+            featuring 20 motifs — the Alhambra collection has become a hallmark of the
+            maison.
+          </p>
           <div class="prose">
             <p>
-              Since the first piece launched in 1968 — an opera-length necklace
-              featuring 20 motifs — the Alhambra collection has become a hallmark of the
-              maison. Beloved for its elegance and wearability, this emblematic talisman
+              Beloved for its elegance and wearability, this emblematic talisman
               has adorned generation upon generation of elegant women. The iconic
               collection has always been characterized by its ability to evolve and
               shift, from day to night, between colors and moods, its incredible
@@ -79,21 +150,11 @@
               expanding again, as the collection takes on enamel for the first time.
             </p>
           </div>
-          <div class="gallery-pair">
-            <img
-              src="/assets/TBrand-VCA-3.jpg"
-              alt="A single pink enamel clover pendant on a fine gold chain, suspended against a warm neutral background, casting a soft shadow."
-            />
-            <img
-              src="/assets/TBrand-VCA-4.jpg"
-              alt="A pair of pink enamel clover drop earrings on gold posts, laid on folded paper."
-            />
-          </div>
           <div class="prose">
             <p>
               Enameling first appeared in ancient Greece over 3,500 years ago, then
               spread throughout the Mediterranean. A collection of ancient craft
-              techniques that allow metallic oxides to be fused to powdered glass,
+              techniques that allow metal to be fused to powdered glass,
               enameling was immediately recognized as a unique art form. Combined with
               gold and gemstones, enamel was used to create jewelry and precious objects
               featuring royal portraits and miniatures. Different techniques, such as
@@ -104,11 +165,6 @@
               decorations.
             </p>
           </div>
-          <img
-            class="section__image"
-            src="/assets/TBrand-VCA-5.jpg"
-            alt="Macro detail of a pink enamel clover motif and its gold clasp, with the Van Cleef & Arpels hallmark stamped into the gold."
-          />
           <div class="prose">
             <p>
               That technique, until now, had never been showcased in the Alhambra
@@ -118,8 +174,8 @@
               objects, chatelaine watches and jewelry; through the 1930s, geometric
               designs influenced by the Art Deco movement could be seen alongside
               landscapes and figurative scenes. In the 1950s and '60s, it showed up on
-              floral creations that used the plique-à-jour enamel technique to create
-              effects with color and transparency. Beginning in 2006, it has been found
+              animal pieces and floral creations that used the plique-à-jour
+              technique to create transparent panels. Beginning in 2006, it has been found
               on the Poetic Complications watches. Year after year, enameling has
               infused the dials of these iconic timepieces with poetry, with different
               techniques marrying the maison's jewelry-making expertise with those of
@@ -129,67 +185,79 @@
         </section>
 
         <section class="section section--timeline" id="craft-timeline">
-          <h2>A History of Craft</h2>
+          <h2 class="eyebrow">A History of Craft</h2>
           <p class="deck">
             Van Cleef &amp; Arpels has used enameling since its founding in 1906, across
             a wide range of applications.
           </p>
           <ol class="timeline">
             <li class="timeline__item">
-              <img
-                src="/assets/TBrand-VCA-Timeline-1.jpg"
-                alt="The Varuna yacht clock: a miniature enameled gold ship with ruby portholes, set on a carved pale green wave over a black base."
-              />
-              <p class="timeline__name">Varuna yacht</p>
               <p class="timeline__year">1906</p>
+              <p class="timeline__name">Varuna yacht</p>
+              <div class="timeline__frame">
+                <img
+                  src="/assets/TBrand-VCA-Timeline-1.jpg"
+                  alt="The Varuna yacht clock: a miniature enameled gold ship with ruby portholes, set on a carved pale green wave over a black base."
+                />
+              </div>
               <p class="timeline__materials">
                 Yellow gold, silver, jasper, ebony wood, enamel
               </p>
             </li>
             <li class="timeline__item">
-              <img
-                src="/assets/TBrand-VCA-Timeline-2.jpg"
-                alt="A gold vanity case with a geometric Art Deco design in magenta and peach enamel, trimmed with diamond and amethyst clasps."
-              />
-              <p class="timeline__name">Vanity case</p>
               <p class="timeline__year">1927</p>
+              <p class="timeline__name">Vanity case</p>
+              <div class="timeline__frame">
+                <img
+                  src="/assets/TBrand-VCA-Timeline-2.jpg"
+                  alt="A gold vanity case with a geometric Art Deco design in magenta and peach enamel, trimmed with diamond and amethyst clasps."
+                />
+              </div>
               <p class="timeline__materials">Yellow gold, amethysts, enamel, diamonds</p>
             </li>
             <li class="timeline__item">
-              <img
-                src="/assets/TBrand-VCA-Timeline-3.jpg"
-                alt="A gold bouquet clip brooch with blue enamel star-shaped flowers and diamond centers."
-              />
-              <p class="timeline__name">Bouquet clip</p>
               <p class="timeline__year">1939</p>
+              <p class="timeline__name">Bouquet clip</p>
+              <div class="timeline__frame">
+                <img
+                  src="/assets/TBrand-VCA-Timeline-3.jpg"
+                  alt="A gold bouquet clip brooch with blue enamel star-shaped flowers and diamond centers."
+                />
+              </div>
               <p class="timeline__materials">
                 Yellow gold, white gold, rose gold, enamel, diamonds
               </p>
             </li>
             <li class="timeline__item">
-              <img
-                src="/assets/TBrand-VCA-Timeline-4.jpg"
-                alt="A gold leaf clip brooch with green and orange enamel leaves set with diamonds."
-              />
-              <p class="timeline__name">Leaf clip</p>
               <p class="timeline__year">1946</p>
+              <p class="timeline__name">Leaf clip</p>
+              <div class="timeline__frame">
+                <img
+                  src="/assets/TBrand-VCA-Timeline-4.jpg"
+                  alt="A gold leaf clip brooch with green and orange enamel leaves set with diamonds."
+                />
+              </div>
             </li>
             <li class="timeline__item">
-              <img
-                src="/assets/TBrand-VCA-Timeline-5.jpg"
-                alt="A woven gold bracelet with blue, green, and orange enamel braiding."
-              />
-              <p class="timeline__name">Bracelet</p>
               <p class="timeline__year">1968</p>
+              <p class="timeline__name">Bracelet</p>
+              <div class="timeline__frame">
+                <img
+                  src="/assets/TBrand-VCA-Timeline-5.jpg"
+                  alt="A woven gold bracelet with blue, green, and orange enamel braiding."
+                />
+              </div>
               <p class="timeline__materials">Yellow gold, enamel</p>
             </li>
             <li class="timeline__item">
-              <img
-                src="/assets/TBrand-VCA-Timeline-6.jpg"
-                alt="A platinum and gold butterfly clip brooch with yellow and blue enamel wings, trimmed in diamonds."
-              />
-              <p class="timeline__name">Butterfly Clip</p>
               <p class="timeline__year">1974</p>
+              <p class="timeline__name">Butterfly Clip</p>
+              <div class="timeline__frame">
+                <img
+                  src="/assets/TBrand-VCA-Timeline-6.jpg"
+                  alt="A platinum and gold butterfly clip brooch with yellow and blue enamel wings, trimmed in diamonds."
+                />
+              </div>
               <p class="timeline__materials">Platinum, yellow gold, enamel, diamonds</p>
             </li>
           </ol>
@@ -197,15 +265,37 @@
 
         <section class="section section--closing" id="closing">
           <h2 class="sr-only">A New Era for Alhambra</h2>
-          <p class="closing__label">2026<br />Alhambra necklace, 10 motifs</p>
+          <p class="closing__label">
+            <span class="closing__year">2026</span><br />
+            <span class="closing__caption">Alhambra necklace, 10 motifs</span>
+          </p>
           <img
             class="section__image"
             src="/assets/TBrand-VCA-2-D.jpg"
             alt="Three strands of a pink enamel Alhambra necklace laid across white textured paper."
           />
-          <p class="closing__cascade">
-            The motifs are filled with tiny bubbles that create depth, with a subtly
-            curved surface, as polished as a gemstone, further reflecting the light.
+          <p
+            class="closing__cascade"
+            aria-label="The motifs are filled with tiny bubbles that create depth, with a subtly curved surface, as polished as a gemstone, further reflecting the light."
+          >
+            <span class="cascade-line" aria-hidden="true" style="--indent: 3">The motifs</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 4">are</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 5">filled with</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 6.5">tiny bubbles</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 8">that create depth,</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 5.5">with a</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 6">subtly curved</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 4">surface,</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 2">as polished</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 0.5">as a gemstone,</span>
+            <span class="cascade-line" aria-hidden="true" style="--indent: 1.5">further</span>
+            <span
+              class="cascade-line cascade-line--gap"
+              aria-hidden="true"
+              style="--indent: 3.5"
+              >reflecting</span
+            >
+            <span class="cascade-line" aria-hidden="true" style="--indent: 6.5">the light.</span>
           </p>
         </section>
       </article>
