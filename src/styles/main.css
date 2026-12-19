@@ -389,8 +389,8 @@ img {
 
   /* Figma crops the flat-lay tighter than the supplied photo */
   .section__figure img {
-    transform: scale(1.6);
-    transform-origin: 48% 50%;
+    transform: scale(1.4);
+    transform-origin: 48% 57%;
   }
 
   .section__figure figcaption {
@@ -400,6 +400,21 @@ img {
 
   .motif {
     font-size: clamp(1rem, 1.66vw, 2rem);
+  }
+
+  /* Starts one screen early, so it slides up over the pinned flat-lay */
+  .section--narrative {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    margin-block-start: -100vh;
+    background: var(--color-bg-offwhite);
+    font-size: max(var(--font-size-body), 1.25vw);
+  }
+
+  .prose {
+    max-width: max(28rem, 31vw);
+    padding-inline: 0;
   }
 }
 
