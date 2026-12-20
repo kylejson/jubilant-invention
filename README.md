@@ -4,6 +4,9 @@
 
 **AI log:** [AI_LOG.md](AI_LOG.md)
 
+**Loom:** https://www.loom.com/share/5301647d1a21451baa27d9b10dd39e14 Password: `Tbrand`
+
+
 ## Run it locally
 
 You'll need [Node.js](https://nodejs.org/) 22.12 or newer.
@@ -28,3 +31,7 @@ You'll need [Node.js](https://nodejs.org/) 22.12 or newer.
    ```
 
 4. Open http://localhost:5173 in your browser. Press `Ctrl + C` in the terminal to stop.
+
+
+
+
