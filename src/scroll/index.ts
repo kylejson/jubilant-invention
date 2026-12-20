@@ -1,6 +1,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { initCraft } from './craft'
+import { loadAhead } from './loadAhead'
 import { initMobileHero } from './mobileHero'
 import { initOpening } from './opening'
 
@@ -20,8 +21,12 @@ export function initScroll() {
 
     initOpening()
     initCraft()
+    const stopLoading = loadAhead()
 
-    return () => root.classList.remove('is-scrolly')
+    return () => {
+      stopLoading()
+      root.classList.remove('is-scrolly')
+    }
   })
 
   media.add(MOBILE_MOTION, initMobileHero)
