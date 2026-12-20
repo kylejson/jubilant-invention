@@ -11,7 +11,7 @@ body {
 }
 
 body {
-  background: var(--color-bg-offwhite);
+  background: var(--texture-paper);
   color: var(--color-text-body);
   font-family: var(--font-body);
   font-weight: var(--font-weight-medium);
@@ -349,6 +349,7 @@ img {
     height: 100%;
     padding: 0;
     overflow: clip;
+    background: var(--texture-paper); /* the body's texture would slide behind pinned panels */
   }
 
   .track .section--motif {
@@ -431,7 +432,7 @@ img {
     z-index: 1;
     min-height: 100vh;
     margin-block-start: -100vh;
-    background: var(--color-bg-offwhite);
+    background: var(--texture-paper);
     font-size: max(var(--font-size-body), 1.25vw);
   }
 
