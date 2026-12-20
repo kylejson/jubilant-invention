@@ -1,8 +1,4 @@
-/**
- * Native lazy loading can't see ahead inside the sideways tracks: panels waiting off to the
- * side are clipped, so they'd only start loading once on screen. This loads a whole
- * track's images when the reader is within two screens of it.
- */
+// Early image loading for the horizontal tracks, which native lazy loading can't see into
 export function loadAhead() {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -15,7 +11,7 @@ export function loadAhead() {
     { rootMargin: '200% 0px' },
   )
 
-  // After load, so nothing competes with the hero photo
+  // Wait for the hero photo
   const start = () => document.querySelectorAll('.track').forEach((track) => observer.observe(track))
   if (document.readyState === 'complete') start()
   else addEventListener('load', start, { once: true })

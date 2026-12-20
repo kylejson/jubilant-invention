@@ -1,8 +1,8 @@
-// Native share sheet where there is one, otherwise copy the link
+// Share button: native share sheet or copied link
 export function initShare() {
   const button = document.querySelector<HTMLButtonElement>('[data-share]')!
   const label = button.querySelector<HTMLElement>('[data-share-label]')!
-  // Separate from the button, because text changes inside one aren't reliably announced
+  // Screen reader announcement
   const status = document.querySelector<HTMLElement>('[data-share-status]')!
 
   function say(message: string) {
@@ -24,7 +24,7 @@ export function initShare() {
       await navigator.clipboard.writeText(url)
       say('Link copied')
     } catch (error) {
-      // Closing the share sheet also lands here, and needs no message
+      // Share sheet closed
       if (error instanceof DOMException && error.name === 'AbortError') return
       say("Couldn't share")
     }

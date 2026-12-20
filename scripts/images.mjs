@@ -1,5 +1,4 @@
-// Resizes the supplied originals in /images into WebP files in /public/assets.
-// Run with `npm run images` after changing an original. The output is committed.
+// `npm run images`: /images originals to WebP in /public/assets
 import { mkdir, rm, stat } from 'node:fs/promises'
 import sharp from 'sharp'
 
@@ -8,7 +7,7 @@ const OUT = 'public/assets'
 // output name: [original, widths, crop?]
 const images = {
   hero: ['TBrand-VCA-Header-D.jpg', [1280, 1920, 2560]],
-  // Phones only ever show this part of the hero. The offset keeps object-position: 72% true
+  // Phone crop, matches object-position: 72%
   'hero-tall': [
     'TBrand-VCA-Header-D.jpg',
     [704, 1056, 1408],

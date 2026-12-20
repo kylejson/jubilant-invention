@@ -1,3 +1,4 @@
+/* Base */
 *,
 *::before,
 *::after {
@@ -26,6 +27,7 @@ img {
   height: auto;
 }
 
+/* Accessibility */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -47,7 +49,7 @@ html {
   outline-offset: 3px;
 }
 
-/* Only focused from the skip link, so it needs no ring */
+/* Skip link target */
 main:focus {
   outline: none;
 }
@@ -68,6 +70,7 @@ main:focus {
   transform: translateY(-200%);
 }
 
+/* Site header */
 .site-header {
   position: sticky;
   top: 0;
@@ -110,7 +113,7 @@ main:focus {
   text-transform: uppercase;
 }
 
-/* A 14px ring drawn inside a 24px target */
+/* 14px ring, 24px target */
 .site-header .site-header__info {
   width: 24px;
   height: 24px;
@@ -140,6 +143,7 @@ main:focus {
   font-weight: 400;
 }
 
+/* Sections */
 .section {
   padding-block: var(--space-section-gap);
 }
@@ -156,6 +160,7 @@ main:focus {
   width: 100%;
 }
 
+/* Hero */
 .hero__media {
   position: relative;
 }
@@ -198,7 +203,7 @@ main:focus {
   text-align: center;
 }
 
-/* Everything is in em so the hand-set line breaks scale as one shape */
+/* Motif: sized in em so it scales as one shape */
 .motif {
   position: relative;
   width: fit-content;
@@ -240,6 +245,7 @@ main:focus {
   text-align: left;
 }
 
+/* Collection flat-lay */
 .section__figure {
   position: relative;
   margin: 0;
@@ -258,6 +264,7 @@ main:focus {
   padding: var(--space-sm);
 }
 
+/* Body copy */
 .prose {
   padding-inline: var(--space-sm);
   max-width: 34rem;
@@ -268,6 +275,7 @@ main:focus {
   margin-block-start: var(--space-md);
 }
 
+/* Timeline */
 .section--timeline {
   text-align: center;
 }
@@ -331,6 +339,7 @@ main:focus {
   border: 0;
 }
 
+/* Closing */
 .necklace {
   margin: 0;
 }
@@ -365,8 +374,7 @@ main:focus {
   line-height: 1.3;
 }
 
-/* The lines break at different words in the narrow and wide designs, so an empty box
-   before each word sets the indent and the space above its line */
+/* Quote line indent and spacing */
 .cascade-word::before {
   content: "";
   display: inline-block;
@@ -379,6 +387,7 @@ main:focus {
   display: none;
 }
 
+/* Footer */
 .branded-footer {
   text-align: center;
   padding: var(--space-lg) var(--space-sm);
@@ -393,7 +402,7 @@ main:focus {
   letter-spacing: var(--letter-spacing-tight);
 }
 
-/* Tablet / desktop: the mobile stack gives way to the wider Figma proportions */
+/* Tablet and up, static layout */
 @media (min-width: 48rem) {
   .site-header {
     font-size: 0.8125rem;
@@ -439,8 +448,7 @@ main:focus {
   white-space: nowrap;
 }
 
-/* Phone / tablet hero: a tall photo with the text over it. Headline and intro never
-   overlap, so without motion both simply stay visible */
+/* Phone and tablet hero */
 @media (max-width: 63.99rem) {
   .hero__stage,
   .hero__media {
@@ -455,8 +463,7 @@ main:focus {
     position: relative;
   }
 
-  /* Figma's photo has more bare fabric below the necklace than the supplied one, so ours
-     stops short and fades into the same colour, keeping the intro readable */
+  /* Photo fades into the linen color behind the intro */
   .hero__media .section__image {
     height: 78%;
     object-fit: cover;
@@ -498,7 +505,7 @@ main:focus {
   }
 }
 
-/* Phones on their side: the photo's clear area is on the right, as on desktop */
+/* Landscape phone hero */
 @media (max-width: 63.99rem) and (orientation: landscape) {
   .hero__media .section__image {
     height: 100%;
@@ -520,8 +527,7 @@ main:focus {
   }
 }
 
-/* Too short to hold the text, which is mostly desktop browsers zoomed to 400%:
-   the intro goes below the photo */
+/* Very short screens and 400% zoom: intro below the photo */
 @media (max-width: 63.99rem) and (max-height: 19.99rem) {
   .hero__stage {
     height: auto;
@@ -536,7 +542,7 @@ main:focus {
   }
 }
 
-/* Extra height is the scroll distance. Text starts hidden here, not in JS, so it can't flash */
+/* Mobile hero motion: text hidden here to avoid a flash */
 @media (max-width: 63.99rem) and (min-height: 20rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .section--hero {
     height: calc(var(--screen) * 2.6);
@@ -553,7 +559,7 @@ main:focus {
   }
 }
 
-/* Set by src/scroll when desktop motion is allowed */
+/* Desktop motion, class set in src/scroll/index.ts */
 .is-scrolly {
   .track {
     overflow: clip;
@@ -573,7 +579,7 @@ main:focus {
     height: 100%;
     padding: 0;
     overflow: clip;
-    background: var(--texture-paper); /* the body's texture would slide behind pinned panels */
+    background: var(--texture-paper);
   }
 
   .track .section--motif {
@@ -596,7 +602,7 @@ main:focus {
     object-fit: cover;
   }
 
-  /* Keeps the clear right-hand side in frame, where the text sits */
+  /* Hero */
   .hero__media .section__image {
     object-position: right center;
   }
@@ -636,8 +642,7 @@ main:focus {
     text-align: center;
   }
 
-  /* Figma crops the flat-lay tighter than the supplied photo. Sized from the panel height,
-     so the necklace stays clear of the caption however wide the window is */
+  /* Flat-lay crop, sized to clear the caption */
   .section__figure img {
     --w: max(100vw, calc(var(--screen) * 2.49));
     position: absolute;
@@ -657,7 +662,7 @@ main:focus {
     font-size: clamp(1rem, 1.66vw, 2rem);
   }
 
-  /* Starts one screen early, so it slides up over the pinned flat-lay */
+  /* Body copy, overlaps the pinned flat-lay */
   .section--narrative {
     position: relative;
     z-index: 1;
@@ -672,10 +677,10 @@ main:focus {
     padding-inline: 0;
   }
 
-  /* Carousel. The unitless variables are set on scroll by src/scroll/craft.ts */
+  /* Carousel, scroll variables set in src/scroll/craft.ts */
   #craft {
     --text: max(var(--font-size-body), min(1.25vw, calc(var(--screen) * 0.022)));
-    --copy-h: calc(var(--text) * 14.25); /* heading above the cards, labels below */
+    --copy-h: calc(var(--text) * 14.25); /* heading + labels */
     --card-h: min(34.7vw, var(--screen) - var(--copy-h));
     --card-w: calc(var(--card-h) * 0.75);
     --small: 0.64;
@@ -736,7 +741,7 @@ main:focus {
     transform: scale(calc(var(--small) + var(--focus) * (1 - var(--small))));
   }
 
-  /* Labels follow the bottom edge of the scaled photo */
+  /* Card labels */
   .timeline__item p {
     margin: 0;
     font-size: var(--text);
@@ -749,7 +754,7 @@ main:focus {
     opacity: var(--focus);
   }
 
-  /* Follows straight after the last card */
+  /* Closing */
   .track .section--closing {
     z-index: 1;
     display: flex;
@@ -795,7 +800,7 @@ main:focus {
     white-space: nowrap;
   }
 
-  /* Each line blurs away towards the top left */
+  /* Quote exit */
   .cascade-word {
     display: inline-block;
     opacity: calc(1 - var(--leave));
@@ -844,7 +849,7 @@ main:focus {
   }
 }
 
-/* Entrance on load. In CSS so it starts with the first paint, without waiting for JS */
+/* Desktop hero entrance */
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   .hero__media .section__image {
     animation: hero-unmask 1.4s cubic-bezier(0.76, 0, 0.24, 1) 0.3s backwards;

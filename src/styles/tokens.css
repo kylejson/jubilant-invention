@@ -4,11 +4,11 @@
   --color-text-charcoal: #3d4040;
   --color-text-body: #292525;
   --color-bg-card: #ebe9e4;
-  --color-bg-linen: #ddd7cc; /* hero photo fabric */
+  --color-bg-linen: #ddd7cc; /* hero fabric */
   --color-border: #d5d5d3;
-  --color-caption-accent: #c80003; /* Figma's #ff0004, darkened to reach 4.5:1 */
+  --color-caption-accent: #c80003; /* Figma #ff0004, darkened for contrast */
 
-  /* Paper texture: a 256px tile of #dad6cf noise over the off-white */
+  /* Paper texture */
   --texture-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .855 0 0 0 0 .839 0 0 0 0 .812 1.2 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E") var(--color-bg-offwhite);
 
   /* Type */
@@ -16,8 +16,7 @@
   --font-body: "Alegreya", serif;
   --font-brand: Didot, "Bodoni MT", "Alegreya", serif;
   --font-ui: "Helvetica Neue", Arial, sans-serif;
-  --font-weight-regular: 400; /* Figma's 500 is for Change. Alegreya runs heavier */
-  --font-size-body: 1.125rem;
+  --font-weight-regular: 400;  --font-size-body: 1.125rem;
   --line-height-body: 1.35;
   --font-size-deck: 1.375rem;
   --line-height-deck: 1.15;
@@ -37,5 +36,5 @@
 
   /* Layout */
   --header-h: 2.875rem;
-  --screen: calc(100svh - var(--header-h)); /* what's visible below the sticky header */
+  --screen: calc(100svh - var(--header-h)); /* visible area below header */
 }

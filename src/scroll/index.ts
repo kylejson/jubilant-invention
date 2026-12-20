@@ -14,7 +14,7 @@ export function initScroll() {
 
   const media = gsap.matchMedia()
 
-  // Animations created in these callbacks are reverted when the query stops matching
+  // Desktop
   media.add(DESKTOP_MOTION, () => {
     const root = document.documentElement
     root.classList.add('is-scrolly')
@@ -29,8 +29,9 @@ export function initScroll() {
     }
   })
 
+  // Phone and tablet
   media.add(MOBILE_MOTION, initMobileHero)
 
-  // Alegreya swaps in late and changes section heights, which moves trigger positions
+  // Remeasure once fonts load
   document.fonts.ready.then(() => ScrollTrigger.refresh())
 }

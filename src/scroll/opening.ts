@@ -2,10 +2,11 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { belowHeader } from './header'
 
-// Scroll lengths in viewport widths, so the timeline keeps its proportions on resize
+// Scroll lengths in viewport widths
 const INTRO = 0.6
 const SLIDE = 1.75 // motif (0.75) + flat-lay (1)
 
+// Opening track: hero, motif and flat-lay
 export function initOpening() {
   const track = document.querySelector<HTMLElement>('#opening')!
   const inner = track.querySelector<HTMLElement>('.track__inner')!
@@ -13,8 +14,7 @@ export function initOpening() {
   const deck = track.querySelector<HTMLElement>('.deck')!
   const length = () => track.clientWidth * (INTRO + SLIDE)
 
-  // Outlasts the slide by one screen, holding the flat-lay while the body copy covers it.
-  // The copy's negative top margin in main.css uses up that extra screen.
+  // Pin, plus one screen for the body copy overlap
   const pin = ScrollTrigger.create({
     trigger: track,
     start: belowHeader,
@@ -24,12 +24,12 @@ export function initOpening() {
     invalidateOnRefresh: true,
   })
 
-  // The words' entrance on load is CSS, so this only ever touches the headline as a whole
+  // Headline out, intro in, slide sideways
   gsap
     .timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        // Not belowHeader: ScrollTrigger would push that past the end of the pin above
+        // Not belowHeader, which would start after the pin
         start: () => pin.start,
         end: () => pin.start + length(),
         scrub: true,
