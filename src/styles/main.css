@@ -42,6 +42,32 @@ html {
   scroll-padding-block-start: var(--header-h);
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-text-body);
+  outline-offset: 3px;
+}
+
+/* Only focused from the skip link, so it needs no ring */
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-text-body);
+  color: var(--color-bg-offwhite);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -494,8 +520,24 @@ html {
   }
 }
 
+/* Too short to hold the text, which is mostly desktop browsers zoomed to 400%:
+   the intro goes below the photo */
+@media (max-width: 63.99rem) and (max-height: 19.99rem) {
+  .hero__stage {
+    height: auto;
+  }
+
+  .section--hero .deck {
+    position: static;
+    width: auto;
+    padding: var(--space-md) var(--space-sm);
+    transform: none;
+    font-size: var(--font-size-body);
+  }
+}
+
 /* Extra height is the scroll distance. Text starts hidden here, not in JS, so it can't flash */
-@media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@media (max-width: 63.99rem) and (min-height: 20rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .section--hero {
     height: calc(var(--screen) * 2.6);
   }

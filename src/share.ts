@@ -2,6 +2,17 @@
 export function initShare() {
   const button = document.querySelector<HTMLButtonElement>('[data-share]')!
   const label = button.querySelector<HTMLElement>('[data-share-label]')!
+  // Separate from the button, because text changes inside one aren't reliably announced
+  const status = document.querySelector<HTMLElement>('[data-share-status]')!
+
+  function say(message: string) {
+    label.textContent = message
+    status.textContent = message
+    setTimeout(() => {
+      label.textContent = 'Share'
+      status.textContent = ''
+    }, 2000)
+  }
 
   button.addEventListener('click', async () => {
     const url = location.href
@@ -11,12 +22,11 @@ export function initShare() {
         return
       }
       await navigator.clipboard.writeText(url)
-      label.textContent = 'Link copied'
+      say('Link copied')
     } catch (error) {
       // Closing the share sheet also lands here, and needs no message
       if (error instanceof DOMException && error.name === 'AbortError') return
-      label.textContent = "Couldn't share"
+      say("Couldn't share")
     }
-    setTimeout(() => (label.textContent = 'Share'), 2000)
   })
 }

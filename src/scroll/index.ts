@@ -5,7 +5,8 @@ import { initMobileHero } from './mobileHero'
 import { initOpening } from './opening'
 
 const DESKTOP_MOTION = '(min-width: 64rem) and (prefers-reduced-motion: no-preference)'
-const MOBILE_MOTION = '(max-width: 63.99rem) and (prefers-reduced-motion: no-preference)'
+const MOBILE_MOTION =
+  '(max-width: 63.99rem) and (min-height: 20rem) and (prefers-reduced-motion: no-preference)'
 
 export function initScroll() {
   gsap.registerPlugin(ScrollTrigger)

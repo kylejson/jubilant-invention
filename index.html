@@ -13,6 +13,7 @@
     />
   </head>
   <body>
+    <a class="skip-link" href="#app">Skip to content</a>
     <header class="site-header">
       <p class="site-header__brand">Van Cleef &amp; Arpels</p>
       <p class="site-header__label">
@@ -30,14 +31,15 @@
         This content is paid for by Van Cleef &amp; Arpels.
       </p>
       <button class="site-header__share" type="button" data-share>
-        <span data-share-label aria-live="polite">Share</span>
+        <span data-share-label>Share</span>
         <svg viewBox="0 0 16 14" width="14" height="12" aria-hidden="true">
           <path d="M10 0l6 5-6 5V7C5.5 7 2.5 8.5 0 13 .5 7 4 3.2 10 3z" fill="currentColor" />
         </svg>
       </button>
+      <span class="sr-only" role="status" data-share-status></span>
     </header>
 
-    <main id="app">
+    <main id="app" tabindex="-1">
       <article>
         <div class="track" id="opening">
           <div class="track__inner">
@@ -163,7 +165,7 @@
                 a wide range of applications, as testified by these creations from the Van
                 Cleef &amp; Arpels Collection.
               </p>
-              <ol class="timeline">
+              <ol class="timeline" role="list">
                 <li class="timeline__item">
                   <p class="timeline__year">1906</p>
                   <p class="timeline__name">Varuna yacht</p>
@@ -301,11 +303,16 @@
           </div>
         </div>
       </article>
-
-      <footer class="branded-footer">
-        <a class="cta" href="#">Learn More</a>
-      </footer>
     </main>
+
+    <footer class="branded-footer">
+      <a
+        class="cta"
+        href="https://www.vancleefarpels.com/"
+        aria-label="Learn More about Van Cleef &amp; Arpels"
+        >Learn More</a
+      >
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
