@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { belowHeader } from './header'
 
 // Scroll lengths in viewport widths, so the timeline keeps its proportions on resize
 const INTRO = 0.6
@@ -16,7 +17,7 @@ export function initOpening() {
   // The copy's negative top margin in main.css uses up that extra screen.
   const pin = ScrollTrigger.create({
     trigger: track,
-    start: 'top top',
+    start: belowHeader,
     end: () => `+=${length() + track.offsetHeight}`,
     pin: true,
     anticipatePin: 1,
@@ -28,7 +29,7 @@ export function initOpening() {
     .timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        // Not 'top top': ScrollTrigger would push that past the end of the pin above
+        // Not belowHeader: ScrollTrigger would push that past the end of the pin above
         start: () => pin.start,
         end: () => pin.start + length(),
         scrub: true,

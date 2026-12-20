@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { belowHeader } from './header'
 
 // Scroll lengths in viewport widths
 const HOLD = 0.1
@@ -76,7 +77,7 @@ export function initCraft() {
   render(0)
   ScrollTrigger.create({
     trigger: track,
-    start: 'top top',
+    start: belowHeader,
     end: () => `+=${length()}`,
     pin: true,
     anticipatePin: 1,

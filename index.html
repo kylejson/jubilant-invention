@@ -13,6 +13,30 @@
     />
   </head>
   <body>
+    <header class="site-header">
+      <p class="site-header__brand">Van Cleef &amp; Arpels</p>
+      <p class="site-header__label">
+        Paid Post
+        <button
+          class="site-header__info"
+          type="button"
+          popovertarget="paid-post-info"
+          aria-label="About paid posts"
+        >
+          ?
+        </button>
+      </p>
+      <p id="paid-post-info" class="site-header__note" popover>
+        This content is paid for by Van Cleef &amp; Arpels.
+      </p>
+      <button class="site-header__share" type="button" data-share>
+        <span data-share-label aria-live="polite">Share</span>
+        <svg viewBox="0 0 16 14" width="14" height="12" aria-hidden="true">
+          <path d="M10 0l6 5-6 5V7C5.5 7 2.5 8.5 0 13 .5 7 4 3.2 10 3z" fill="currentColor" />
+        </svg>
+      </button>
+    </header>
+
     <main id="app">
       <article>
         <div class="track" id="opening">
@@ -218,35 +242,35 @@
                 </picture>
               </figure>
               <p class="closing__cascade">
-                <span class="cascade-word" style="--x: 30%; --drop: 0em; --wide-x: 2.4vw; --pitch: 7.6vh">The motifs</span>
+                <span class="cascade-word" style="--x: 30%; --drop: 0em; --wide-x: 2.4vw; --pitch: 7.6">The motifs</span>
                 <br class="narrow-only" />
                 <span class="cascade-word" style="--x: 37%; --drop: 0em">are</span>
                 <br />
-                <span class="cascade-word" style="--x: 42%; --drop: 0em; --wide-x: 8.3vw; --pitch: 3.6vh">filled with</span>
+                <span class="cascade-word" style="--x: 42%; --drop: 0em; --wide-x: 8.3vw; --pitch: 3.6">filled with</span>
                 <br />
-                <span class="cascade-word" style="--x: 45%; --drop: 0em; --wide-x: 10vw; --pitch: 3.6vh">tiny bubbles</span>
+                <span class="cascade-word" style="--x: 45%; --drop: 0em; --wide-x: 10vw; --pitch: 3.6">tiny bubbles</span>
                 <br />
-                <span class="cascade-word" style="--x: 50%; --drop: 0em; --wide-x: 10vw; --pitch: 3.7vh">that create depth,</span>
+                <span class="cascade-word" style="--x: 50%; --drop: 0em; --wide-x: 10vw; --pitch: 3.7">that create depth,</span>
                 <br />
-                <span class="cascade-word" style="--x: 50%; --drop: 0.6em; --wide-x: 12.9vw; --pitch: 6.9vh">with a</span>
+                <span class="cascade-word" style="--x: 50%; --drop: 0.6em; --wide-x: 12.9vw; --pitch: 6.9">with a</span>
                 <br class="narrow-only" />
                 <span class="cascade-word" style="--x: 46%; --drop: 0.7em">subtly</span>
                 <br class="wide-only" />
-                <span class="cascade-word" style="--wide-x: 14.1vw; --pitch: 5.6vh">curved</span>
+                <span class="cascade-word" style="--wide-x: 14.1vw; --pitch: 5.6">curved</span>
                 <br class="narrow-only" />
                 <span class="cascade-word" style="--x: 38%; --drop: 0.6em">surface,</span>
                 <br />
-                <span class="cascade-word" style="--x: 17%; --drop: 1.2em; --wide-x: 18.4vw; --pitch: 16.7vh">as polished</span>
+                <span class="cascade-word" style="--x: 17%; --drop: 1.2em; --wide-x: 18.4vw; --pitch: 16.7">as polished</span>
                 <br class="narrow-only" />
                 <span class="cascade-word" style="--x: 6%; --drop: 2em">as</span>
                 <br class="wide-only" />
-                <span class="cascade-word" style="--wide-x: 22.1vw; --pitch: 7.6vh">a gemstone,</span>
+                <span class="cascade-word" style="--wide-x: 22.1vw; --pitch: 7.6">a gemstone,</span>
                 <br />
-                <span class="cascade-word" style="--x: 14%; --drop: 1.9em; --wide-x: 26.9vw; --pitch: 14.8vh">further</span>
+                <span class="cascade-word" style="--x: 14%; --drop: 1.9em; --wide-x: 26.9vw; --pitch: 14.8">further</span>
                 <br />
-                <span class="cascade-word" style="--x: 32%; --drop: 4.1em; --wide-x: 32.2vw; --pitch: 11.2vh">reflecting</span>
+                <span class="cascade-word" style="--x: 32%; --drop: 4.1em; --wide-x: 32.2vw; --pitch: 11.2">reflecting</span>
                 <br />
-                <span class="cascade-word" style="--x: 62%; --drop: 2.1em; --wide-x: 42.6vw; --pitch: 14.8vh">the light.</span>
+                <span class="cascade-word" style="--x: 62%; --drop: 2.1em; --wide-x: 42.6vw; --pitch: 14.8">the light.</span>
               </p>
               <div class="pendant">
                 <img

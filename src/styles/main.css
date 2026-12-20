@@ -38,6 +38,82 @@ img {
   border: 0;
 }
 
+html {
+  scroll-padding-block-start: var(--header-h);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: var(--space-xs);
+  height: var(--header-h);
+  padding-inline: var(--space-sm);
+  background: var(--color-bg-offwhite);
+  border-block-end: 1px solid var(--color-border);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.site-header p {
+  margin: 0;
+}
+
+.site-header button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-header__brand {
+  font-family: var(--font-brand);
+  font-size: 1.23em;
+  font-weight: 400;
+}
+
+.site-header__label {
+  text-transform: uppercase;
+}
+
+/* A 14px ring drawn inside a 24px target */
+.site-header .site-header__info {
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, transparent 6px, currentColor 6.5px 7px, transparent 7.5px);
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 24px;
+  vertical-align: middle;
+}
+
+.site-header .site-header__share {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  justify-self: end;
+  min-height: 1.5rem;
+}
+
+.site-header .site-header__note {
+  position: fixed;
+  inset: calc(var(--header-h) + var(--space-xs)) auto auto 50%;
+  transform: translateX(-50%);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-offwhite);
+  color: inherit;
+  font-weight: 400;
+}
+
 .section {
   padding-block: var(--space-section-gap);
 }
@@ -293,6 +369,10 @@ img {
 
 /* Tablet / desktop: the mobile stack gives way to the wider Figma proportions */
 @media (min-width: 48rem) {
+  .site-header {
+    font-size: 0.8125rem;
+  }
+
   .hero__headline {
     max-width: 26rem;
     margin-inline-start: auto;
@@ -338,7 +418,7 @@ img {
   .track__inner {
     display: flex;
     width: max-content;
-    height: 100vh;
+    height: var(--screen);
     will-change: transform;
   }
 
@@ -391,16 +471,16 @@ img {
     transform: translateY(-50%);
   }
 
-  .word:nth-child(1) { --x: 80%; --y: 28%; }
-  .word:nth-child(2) { --x: 84%; --y: 37%; }
-  .word:nth-child(3) { --x: 87%; --y: 50%; }
-  .word:nth-child(4) { --x: 87%; --y: 63%; }
-  .word:nth-child(5) { --x: 82%; --y: 75%; }
+  .word:nth-child(1) { --x: 80%; --y: 24%; }
+  .word:nth-child(2) { --x: 84%; --y: 33%; }
+  .word:nth-child(3) { --x: 87%; --y: 47%; }
+  .word:nth-child(4) { --x: 87%; --y: 61%; }
+  .word:nth-child(5) { --x: 82%; --y: 74%; }
 
   .section--hero .deck {
     position: absolute;
     left: 77%;
-    top: 53%;
+    top: 50%;
     width: 20%;
     max-width: none;
     margin: 0;
@@ -411,10 +491,16 @@ img {
     text-align: center;
   }
 
-  /* Figma crops the flat-lay tighter than the supplied photo */
+  /* Figma crops the flat-lay tighter than the supplied photo. Sized from the panel height,
+     so the necklace stays clear of the caption however wide the window is */
   .section__figure img {
-    transform: scale(1.4);
-    transform-origin: 48% 57%;
+    --w: max(100vw, calc(var(--screen) * 2.49));
+    position: absolute;
+    left: calc((100vw - var(--w)) * 0.48);
+    top: calc((var(--screen) - var(--w) * 9 / 16) * 0.57);
+    width: var(--w);
+    max-width: none;
+    height: calc(var(--w) * 9 / 16);
   }
 
   .section__figure figcaption {
@@ -430,8 +516,8 @@ img {
   .section--narrative {
     position: relative;
     z-index: 1;
-    min-height: 100vh;
-    margin-block-start: -100vh;
+    min-height: var(--screen);
+    margin-block-start: calc(var(--screen) * -1);
     background: var(--texture-paper);
     font-size: max(var(--font-size-body), 1.25vw);
   }
@@ -443,9 +529,9 @@ img {
 
   /* Carousel. The unitless variables are set on scroll by src/scroll/craft.ts */
   #craft {
-    --text: max(var(--font-size-body), min(1.25vw, 2.2vh));
+    --text: max(var(--font-size-body), min(1.25vw, calc(var(--screen) * 0.022)));
     --copy-h: calc(var(--text) * 14.25); /* heading above the cards, labels below */
-    --card-h: min(34.7vw, 100vh - var(--copy-h));
+    --card-h: min(34.7vw, var(--screen) - var(--copy-h));
     --card-w: calc(var(--card-h) * 0.75);
     --small: 0.64;
     --gap: 1.3vw;
@@ -475,7 +561,7 @@ img {
 
   .timeline {
     position: absolute;
-    inset: calc(var(--text) * 7.6 + (100vh - var(--copy-h) - var(--card-h)) / 2) auto auto 0;
+    inset: calc(var(--text) * 7.6 + (var(--screen) - var(--copy-h) - var(--card-h)) / 2) auto auto 0;
     display: block;
     max-width: none;
     padding: 0;
@@ -547,7 +633,7 @@ img {
     z-index: 1;
     inset: auto auto 0 0;
     width: 100vw;
-    padding-block-end: 3vh;
+    padding-block-end: calc(var(--screen) * 0.03);
     font-size: var(--text);
     opacity: var(--label);
     transform: translateX(var(--label-x));
@@ -559,8 +645,8 @@ img {
     max-width: none;
     margin: 0 0 0 8vw;
     padding: 0;
-    font-size: max(1.125rem, min(1.55vw, 3.2vh));
-    line-height: 3.5vh;
+    font-size: max(1.125rem, min(1.55vw, calc(var(--screen) * 0.032)));
+    line-height: calc(var(--screen) * 0.035);
     white-space: nowrap;
   }
 
@@ -574,7 +660,7 @@ img {
 
   .cascade-word::before {
     width: var(--wide-x, 0);
-    height: var(--pitch, 0);
+    height: calc(var(--screen) * var(--pitch, 0) / 100);
   }
 
   .narrow-only {
@@ -608,8 +694,8 @@ img {
     width: max(28rem, 31vw);
     max-width: none;
     margin: 0;
-    padding: 22vh 10vw 0 29vw;
-    font-size: max(var(--font-size-body), min(1.25vw, 2.2vh));
+    padding: calc(var(--screen) * 0.22) 10vw 0 29vw;
+    font-size: max(var(--font-size-body), min(1.25vw, calc(var(--screen) * 0.022)));
   }
 }
 
