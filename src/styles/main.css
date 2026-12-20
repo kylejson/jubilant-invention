@@ -555,9 +555,9 @@ img {
 
   .closing__cascade {
     flex: none;
-    width: 50vw;
+    width: 42vw;
     max-width: none;
-    margin: 0;
+    margin: 0 0 0 8vw;
     padding: 0;
     font-size: max(1.125rem, min(1.55vw, 3.2vh));
     line-height: 3.5vh;
