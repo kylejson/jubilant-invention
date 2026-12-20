@@ -4,6 +4,7 @@
   --color-text-charcoal: #3d4040;
   --color-text-body: #292525;
   --color-bg-card: #ebe9e4;
+  --color-bg-linen: #ddd7cc; /* hero photo fabric */
   --color-border: #d5d5d3;
   --color-caption-accent: #ff0004;
 
@@ -36,5 +37,5 @@
 
   /* Layout */
   --header-h: 2.875rem;
-  --screen: calc(100vh - var(--header-h)); /* what's visible below the sticky header */
+  --screen: calc(100svh - var(--header-h)); /* what's visible below the sticky header */
 }
