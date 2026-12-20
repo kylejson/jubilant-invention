@@ -14,7 +14,7 @@ body {
   background: var(--texture-paper);
   color: var(--color-text-body);
   font-family: var(--font-body);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
   letter-spacing: var(--letter-spacing-tight);
@@ -146,7 +146,7 @@ html {
   padding-inline: var(--space-md);
   text-align: right;
   font-family: var(--font-display);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   font-style: italic;
   font-size: var(--font-size-hero);
   line-height: var(--line-height-hero);
@@ -162,7 +162,7 @@ html {
   padding-block: var(--space-md);
   padding-inline: var(--space-sm);
   font-family: var(--font-display);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   font-style: italic;
   font-size: var(--font-size-deck);
   line-height: var(--line-height-deck);
@@ -249,7 +249,7 @@ html {
 .eyebrow {
   font-family: var(--font-body);
   font-style: normal;
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   font-size: var(--font-size-body);
   text-transform: uppercase;
   letter-spacing: 0.08em;

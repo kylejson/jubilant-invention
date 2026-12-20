@@ -16,7 +16,7 @@
   --font-body: "Alegreya", serif;
   --font-brand: Didot, "Bodoni MT", "Alegreya", serif;
   --font-ui: "Helvetica Neue", Arial, sans-serif;
-  --font-weight-medium: 500;
+  --font-weight-regular: 400; /* Figma's 500 is for Change. Alegreya runs heavier */
   --font-size-body: 1.125rem;
   --line-height-body: 1.35;
   --font-size-deck: 1.375rem;
