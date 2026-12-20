@@ -101,4 +101,4 @@ Lighthouse scores, run locally before and after the step:
 
 Most of this came from resizing every photo for each screen size, loading the hero first and the rest only when needed, and serving the fonts from the site itself.
 
-**Not tested yet:** a real screen reader and a physical phone. The checks above used automated tools and simulated screen sizes.
+**Not tested yet:** a real screen reader but I did test the vercel deploy on a few mobile devices. The checks above used automated tools and simulated screen sizes. Also used chrome dev tools device selector when developing locally.
